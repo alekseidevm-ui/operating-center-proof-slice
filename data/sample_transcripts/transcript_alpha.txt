@@ -1,0 +1,4 @@
+Operator reviewed a weekly planning call. Project North needs a short follow-up draft for External Party about the updated review link. Project Atlas needs a status check because the prior task is waiting on Reviewer. Project Ledger has a risky deployment request and must stay blocked until the operator approves the exact change list.
+
+Correction from Operator: do not send external-facing messages automatically. Keep them as drafts and show the routing reason before approval.
+

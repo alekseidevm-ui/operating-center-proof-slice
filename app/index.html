@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Operating Center Proof Slice</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div class="brand">
+          <div class="brand-mark">OC</div>
+          <div>
+            <div class="brand-title">Operating Center</div>
+            <div class="brand-subtitle">Proof Slice</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active" data-view="overview">Overview</button>
+          <button class="nav-item" data-view="queue">Review Queue</button>
+          <button class="nav-item" data-view="memory">Memory</button>
+          <button class="nav-item" data-view="audit">Audit Log</button>
+        </nav>
+
+        <div class="status-box">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Agent idle</strong>
+            <span>3 actions waiting</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1>Mission Control</h1>
+            <p>Approval-gated task routing, dry-run actions, memory, and audit trail.</p>
+          </div>
+          <button id="run-demo" class="primary">Run intake</button>
+        </header>
+
+        <section class="metrics" aria-label="System metrics">
+          <div class="metric">
+            <span>Pending review</span>
+            <strong id="metric-pending">0</strong>
+          </div>
+          <div class="metric">
+            <span>Drafted actions</span>
+            <strong id="metric-drafted">0</strong>
+          </div>
+          <div class="metric">
+            <span>Blocked</span>
+            <strong id="metric-blocked">0</strong>
+          </div>
+          <div class="metric">
+            <span>Audit entries</span>
+            <strong id="metric-audit">0</strong>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="panel wide" data-panel="overview">
+            <div class="panel-header">
+              <h2>Current State</h2>
+              <button id="reset-demo" class="secondary">Reset</button>
+            </div>
+            <p class="lead" id="summary-text"></p>
+            <div class="quick-actions">
+              <button data-action="approve-first">Approve next</button>
+              <button data-action="reject-first">Reject next</button>
+              <button data-action="download-audit">Download audit</button>
+            </div>
+          </div>
+
+          <div class="panel" data-panel="queue">
+            <div class="panel-header">
+              <h2>Review Queue</h2>
+              <span id="queue-count" class="pill">0 open</span>
+            </div>
+            <div id="queue-list" class="queue-list"></div>
+          </div>
+
+          <div class="panel" data-panel="memory">
+            <div class="panel-header">
+              <h2>Memory</h2>
+              <span class="pill">portable JSON</span>
+            </div>
+            <div id="memory-list" class="memory-list"></div>
+          </div>
+
+          <div class="panel wide" data-panel="audit">
+            <div class="panel-header">
+              <h2>Audit Log</h2>
+              <span class="pill">append-only</span>
+            </div>
+            <pre id="audit-log" class="audit-log"></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+

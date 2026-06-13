@@ -1,0 +1,6 @@
+{"ts": "2026-01-01T00:00:00Z", "event": "intake_loaded", "actor": "system", "result": "transcript_loaded"}
+{"ts": "2026-01-01T00:00:00Z", "event": "actions_extracted", "actor": "system", "result": "3"}
+{"ts": "2026-01-01T00:00:00Z", "event": "draft_prepared", "actor": "agent", "action_id": "act-001", "result": "awaiting_operator_review", "note": "Create a short review-link follow-up draft."}
+{"ts": "2026-01-01T00:00:00Z", "event": "draft_prepared", "actor": "agent", "action_id": "act-002", "result": "awaiting_operator_review", "note": "Create an internal status check draft."}
+{"ts": "2026-01-01T00:00:00Z", "event": "action_blocked", "actor": "policy", "action_id": "act-003", "result": "requires_approval_packet", "note": "Irreversible action requires exact change list and rollback plan."}
+{"ts": "2026-01-01T00:00:00Z", "event": "memory_updated", "actor": "system", "result": "operator_preferences_updated"}

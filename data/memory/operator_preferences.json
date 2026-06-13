@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "preferences": [
+    {
+      "id": "pref-001",
+      "scope": "external_actions",
+      "rule": "External-facing messages must be draft-only until explicit approval.",
+      "source": "synthetic_operator_correction",
+      "confidence": 0.95
+    },
+    {
+      "id": "pref-002",
+      "scope": "routing",
+      "rule": "Show the routing reason before approval.",
+      "source": "synthetic_operator_correction",
+      "confidence": 0.9
+    },
+    {
+      "id": "pref-003",
+      "scope": "blocked_actions",
+      "rule": "Risky actions need an approval packet before dry-run.",
+      "source": "simulation_run",
+      "confidence": 0.88
+    }
+  ]
+}
