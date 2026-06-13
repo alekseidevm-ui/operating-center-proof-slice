@@ -25,7 +25,7 @@ if [ -z "$GH_BIN" ] && [ -x "/opt/homebrew/bin/gh" ]; then
 fi
 
 publish_with_git() {
-  remote_url="https://github.com/${REPO_OWNER}/${REPO_NAME}.git"
+  remote_url="git@github-alekseidevm-ui:${REPO_OWNER}/${REPO_NAME}.git"
   if git remote get-url origin >/dev/null 2>&1; then
     git remote set-url origin "$remote_url"
   else
@@ -64,7 +64,7 @@ if [ -n "${GITHUB_TOKEN:-}" ]; then
     exit 1
   fi
 
-  remote_url="https://github.com/${REPO_OWNER}/${REPO_NAME}.git"
+  remote_url="git@github-alekseidevm-ui:${REPO_OWNER}/${REPO_NAME}.git"
   if git remote get-url origin >/dev/null 2>&1; then
     git remote set-url origin "$remote_url"
   else
