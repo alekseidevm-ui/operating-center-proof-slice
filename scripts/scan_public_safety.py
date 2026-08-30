@@ -8,7 +8,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache"}
-SKIP_FILES = {"audit.jsonl"}
+SKIP_FILES = {
+    "audit.jsonl",
+    # Deterministically generated from public-safe strings in the adjacent Python source.
+    "reliability_case_card.png",
+    "reliability_control_flow.png",
+}
 
 MAIL_MARK = chr(64)
 

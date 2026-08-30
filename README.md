@@ -39,6 +39,19 @@ python3 scripts/simulate_agent.py
 
 The script reads a synthetic transcript from `data/sample_transcripts/`, routes action items, applies the approval policy, writes `data/audit.jsonl`, and updates `data/memory/operator_preferences.json`.
 
+## Reproduce The Workflow Reliability Case
+
+```bash
+python3 scripts/reliability_case.py
+python3 -m unittest discover -s tests -v
+python3 visuals/generate_reliability_card.py
+```
+
+The reliability case reproduces a silent false success: a connector returns HTTP `200`, but no
+committed CRM record exists. It compares status-code-only handling with receipt validation, bounded
+retry, dead-letter, idempotency, approval and audit controls. All six fixtures are synthetic. See
+`docs/reliability_case.md` and `proof/reliability/` for replayable evidence.
+
 ## Repository Layout
 
 ```text
@@ -55,7 +68,18 @@ docs/
   walkthrough.md
 scripts/
   simulate_agent.py
+  reliability_case.py
   scan_public_safety.py
+tests/
+  test_reliability_case.py
+proof/reliability/
+  results.json
+  audit_before.jsonl
+  audit_after.jsonl
+  summary.md
+portfolio/
+  upwork_reliability_item.md
+  reliability_loom_script.md
 SANITIZATION.md
 ```
 

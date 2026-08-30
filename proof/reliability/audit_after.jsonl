@@ -1,0 +1,18 @@
+{"attempt": 1, "committed": true, "event": "connector_response", "record_id": "crm-001", "scenario_id": "normal-success", "seq": 1, "status_code": 201, "ts": "2026-08-31T00:00:00Z"}
+{"attempt": 1, "event": "business_result_verified", "record_id": "crm-001", "scenario_id": "normal-success", "seq": 2, "ts": "2026-08-31T00:00:00Z"}
+{"attempt": 1, "committed": false, "event": "connector_response", "record_id": null, "scenario_id": "silent-failure-recovers", "seq": 3, "status_code": 200, "ts": "2026-08-31T00:00:00Z"}
+{"attempt": 1, "event": "result_validation_failed", "reason": "missing committed record_id or non-2xx response", "scenario_id": "silent-failure-recovers", "seq": 4, "ts": "2026-08-31T00:00:00Z"}
+{"attempt": 2, "committed": true, "event": "connector_response", "record_id": "crm-002", "scenario_id": "silent-failure-recovers", "seq": 5, "status_code": 201, "ts": "2026-08-31T00:00:00Z"}
+{"attempt": 2, "event": "business_result_verified", "record_id": "crm-002", "scenario_id": "silent-failure-recovers", "seq": 6, "ts": "2026-08-31T00:00:00Z"}
+{"attempt": 1, "committed": false, "event": "connector_response", "record_id": null, "scenario_id": "silent-failure-persists", "seq": 7, "status_code": 200, "ts": "2026-08-31T00:00:00Z"}
+{"attempt": 1, "event": "result_validation_failed", "reason": "missing committed record_id or non-2xx response", "scenario_id": "silent-failure-persists", "seq": 8, "ts": "2026-08-31T00:00:00Z"}
+{"attempt": 2, "committed": false, "event": "connector_response", "record_id": null, "scenario_id": "silent-failure-persists", "seq": 9, "status_code": 200, "ts": "2026-08-31T00:00:00Z"}
+{"attempt": 2, "event": "result_validation_failed", "reason": "missing committed record_id or non-2xx response", "scenario_id": "silent-failure-persists", "seq": 10, "ts": "2026-08-31T00:00:00Z"}
+{"alert": "operator_review_required", "attempts": 2, "event": "dead_letter_created", "scenario_id": "silent-failure-persists", "seq": 11, "ts": "2026-08-31T00:00:00Z"}
+{"attempt": 1, "committed": false, "event": "connector_response", "record_id": null, "scenario_id": "http-error", "seq": 12, "status_code": 503, "ts": "2026-08-31T00:00:00Z"}
+{"attempt": 1, "event": "result_validation_failed", "reason": "missing committed record_id or non-2xx response", "scenario_id": "http-error", "seq": 13, "ts": "2026-08-31T00:00:00Z"}
+{"attempt": 2, "committed": false, "event": "connector_response", "record_id": null, "scenario_id": "http-error", "seq": 14, "status_code": 503, "ts": "2026-08-31T00:00:00Z"}
+{"attempt": 2, "event": "result_validation_failed", "reason": "missing committed record_id or non-2xx response", "scenario_id": "http-error", "seq": 15, "ts": "2026-08-31T00:00:00Z"}
+{"alert": "operator_review_required", "attempts": 2, "event": "dead_letter_created", "scenario_id": "http-error", "seq": 16, "ts": "2026-08-31T00:00:00Z"}
+{"event": "duplicate_skipped", "idempotency_key": "lead-001", "scenario_id": "duplicate-delivery", "seq": 17, "ts": "2026-08-31T00:00:00Z"}
+{"event": "action_blocked", "reason": "approval_missing", "scenario_id": "approval-missing", "seq": 18, "ts": "2026-08-31T00:00:00Z"}

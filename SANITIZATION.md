@@ -23,6 +23,10 @@ This repository is designed for public review.
 - Message destinations are abstract labels such as `external_draft_queue`.
 - All identifiers are local demo IDs, not original IDs.
 
+The workflow reliability case also uses synthetic connector responses, record IDs, idempotency
+keys, and approval flags. It makes no network calls. Its before/after metrics describe only the
+included six-scenario test matrix and must not be presented as client or production results.
+
 ## What Remains Real
 
 The control pattern is real:

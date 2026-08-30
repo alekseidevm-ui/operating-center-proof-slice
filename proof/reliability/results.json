@@ -1,0 +1,103 @@
+{
+  "after": [
+    {
+      "attempts": 1,
+      "reason": "Business receipt validated",
+      "record_id": "crm-001",
+      "scenario_id": "normal-success",
+      "status": "completed"
+    },
+    {
+      "attempts": 2,
+      "reason": "Business receipt validated",
+      "record_id": "crm-002",
+      "scenario_id": "silent-failure-recovers",
+      "status": "completed"
+    },
+    {
+      "attempts": 2,
+      "reason": "No valid business receipt after retries",
+      "record_id": null,
+      "scenario_id": "silent-failure-persists",
+      "status": "dead_letter"
+    },
+    {
+      "attempts": 2,
+      "reason": "No valid business receipt after retries",
+      "record_id": null,
+      "scenario_id": "http-error",
+      "status": "dead_letter"
+    },
+    {
+      "attempts": 0,
+      "reason": "Idempotency key already completed",
+      "record_id": null,
+      "scenario_id": "duplicate-delivery",
+      "status": "duplicate_skipped"
+    },
+    {
+      "attempts": 0,
+      "reason": "Approval is required",
+      "record_id": null,
+      "scenario_id": "approval-missing",
+      "status": "blocked"
+    }
+  ],
+  "before": [
+    {
+      "attempts": 1,
+      "reason": "HTTP status accepted without validating the business receipt",
+      "record_id": "crm-001",
+      "scenario_id": "normal-success",
+      "status": "completed"
+    },
+    {
+      "attempts": 1,
+      "reason": "HTTP status accepted without validating the business receipt",
+      "record_id": null,
+      "scenario_id": "silent-failure-recovers",
+      "status": "completed"
+    },
+    {
+      "attempts": 1,
+      "reason": "HTTP status accepted without validating the business receipt",
+      "record_id": null,
+      "scenario_id": "silent-failure-persists",
+      "status": "completed"
+    },
+    {
+      "attempts": 1,
+      "reason": "HTTP error detected; no retry or dead-letter path",
+      "record_id": null,
+      "scenario_id": "http-error",
+      "status": "failed"
+    },
+    {
+      "attempts": 1,
+      "reason": "HTTP status accepted without validating the business receipt",
+      "record_id": "crm-001-copy",
+      "scenario_id": "duplicate-delivery",
+      "status": "completed"
+    },
+    {
+      "attempts": 1,
+      "reason": "HTTP status accepted without validating the business receipt",
+      "record_id": "crm-005",
+      "scenario_id": "approval-missing",
+      "status": "completed"
+    }
+  ],
+  "fixture_type": "synthetic",
+  "metrics": {
+    "dead_lettered": 2,
+    "duplicates_skipped": 1,
+    "naive_approval_bypasses": 1,
+    "naive_duplicate_executions": 1,
+    "naive_false_successes": 2,
+    "recovered_by_retry": 1,
+    "reliable_false_successes": 0,
+    "scenarios": 6,
+    "unapproved_blocked": 1
+  },
+  "network_calls": 0
+}

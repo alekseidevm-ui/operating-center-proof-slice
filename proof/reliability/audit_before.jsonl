@@ -1,0 +1,12 @@
+{"committed": true, "event": "connector_response", "record_id": "crm-001", "scenario_id": "normal-success", "seq": 1, "status_code": 201, "ts": "2026-08-31T00:00:00Z"}
+{"event": "workflow_finished", "scenario_id": "normal-success", "seq": 2, "status": "completed", "ts": "2026-08-31T00:00:00Z"}
+{"committed": false, "event": "connector_response", "record_id": null, "scenario_id": "silent-failure-recovers", "seq": 3, "status_code": 200, "ts": "2026-08-31T00:00:00Z"}
+{"event": "workflow_finished", "scenario_id": "silent-failure-recovers", "seq": 4, "status": "completed", "ts": "2026-08-31T00:00:00Z"}
+{"committed": false, "event": "connector_response", "record_id": null, "scenario_id": "silent-failure-persists", "seq": 5, "status_code": 200, "ts": "2026-08-31T00:00:00Z"}
+{"event": "workflow_finished", "scenario_id": "silent-failure-persists", "seq": 6, "status": "completed", "ts": "2026-08-31T00:00:00Z"}
+{"committed": false, "event": "connector_response", "record_id": null, "scenario_id": "http-error", "seq": 7, "status_code": 503, "ts": "2026-08-31T00:00:00Z"}
+{"event": "workflow_finished", "scenario_id": "http-error", "seq": 8, "status": "failed", "ts": "2026-08-31T00:00:00Z"}
+{"committed": true, "event": "connector_response", "record_id": "crm-001-copy", "scenario_id": "duplicate-delivery", "seq": 9, "status_code": 201, "ts": "2026-08-31T00:00:00Z"}
+{"event": "workflow_finished", "scenario_id": "duplicate-delivery", "seq": 10, "status": "completed", "ts": "2026-08-31T00:00:00Z"}
+{"committed": true, "event": "connector_response", "record_id": "crm-005", "scenario_id": "approval-missing", "seq": 11, "status_code": 201, "ts": "2026-08-31T00:00:00Z"}
+{"event": "workflow_finished", "scenario_id": "approval-missing", "seq": 12, "status": "completed", "ts": "2026-08-31T00:00:00Z"}

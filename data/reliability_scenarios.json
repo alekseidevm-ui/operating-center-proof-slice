@@ -1,0 +1,59 @@
+[
+  {
+    "id": "normal-success",
+    "idempotency_key": "lead-001",
+    "approved": true,
+    "expected": "completed",
+    "responses": [
+      {"status_code": 201, "committed": true, "record_id": "crm-001"}
+    ]
+  },
+  {
+    "id": "silent-failure-recovers",
+    "idempotency_key": "lead-002",
+    "approved": true,
+    "expected": "completed",
+    "responses": [
+      {"status_code": 200, "committed": false, "record_id": null},
+      {"status_code": 201, "committed": true, "record_id": "crm-002"}
+    ]
+  },
+  {
+    "id": "silent-failure-persists",
+    "idempotency_key": "lead-003",
+    "approved": true,
+    "expected": "dead_letter",
+    "responses": [
+      {"status_code": 200, "committed": false, "record_id": null},
+      {"status_code": 200, "committed": false, "record_id": null}
+    ]
+  },
+  {
+    "id": "http-error",
+    "idempotency_key": "lead-004",
+    "approved": true,
+    "expected": "dead_letter",
+    "responses": [
+      {"status_code": 503, "committed": false, "record_id": null},
+      {"status_code": 503, "committed": false, "record_id": null}
+    ]
+  },
+  {
+    "id": "duplicate-delivery",
+    "idempotency_key": "lead-001",
+    "approved": true,
+    "expected": "duplicate_skipped",
+    "responses": [
+      {"status_code": 201, "committed": true, "record_id": "crm-001-copy"}
+    ]
+  },
+  {
+    "id": "approval-missing",
+    "idempotency_key": "lead-005",
+    "approved": false,
+    "expected": "blocked",
+    "responses": [
+      {"status_code": 201, "committed": true, "record_id": "crm-005"}
+    ]
+  }
+]
